@@ -1,0 +1,498 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Imaan Wood Works</title>
+
+<style>
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
+
+body{
+ font-family:Arial,sans-serif;
+ background:#100d09;
+ color:#fff;
+}
+
+header{
+ background:#080706;
+ padding:18px 5%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ border-bottom:2px solid #c49a55;
+}
+
+.logo{
+ color:#d9b36c;
+ font-size:25px;
+ font-weight:bold;
+ letter-spacing:2px;
+}
+
+nav{
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px;
+}
+
+nav button{
+ background:transparent;
+ border:1px solid #b58a45;
+ color:#fff;
+ padding:10px 13px;
+ cursor:pointer;
+ border-radius:4px;
+}
+
+nav button:hover,
+nav button.active{
+ background:#c49a55;
+ color:#100d09;
+}
+
+.page{
+ display:none;
+ min-height:85vh;
+ padding:55px 7%;
+}
+
+.page.active{
+ display:block;
+}
+
+h1,h2,h3{
+ color:#d9b36c;
+}
+
+h1{
+ font-size:44px;
+}
+
+h2{
+ font-size:32px;
+ margin-bottom:20px;
+}
+
+p{
+ line-height:1.8;
+ color:#e0d5c5;
+}
+
+.gold-btn{
+ display:inline-block;
+ background:#c49a55;
+ color:#100d09;
+ padding:13px 24px;
+ border:0;
+ border-radius:4px;
+ text-decoration:none;
+ font-weight:bold;
+ cursor:pointer;
+ margin-top:20px;
+}
+
+/* PAGE 1 LOGO */
+
+#page1{
+ text-align:center;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ background:
+ linear-gradient(rgba(0,0,0,.82),rgba(0,0,0,.85)),
+ url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=85")
+ center/cover;
+}
+
+#page1.active{
+ display:flex;
+}
+
+.logo-box{
+ border:3px solid #c49a55;
+ padding:45px 35px;
+ max-width:700px;
+ width:100%;
+}
+
+.logo-symbol{
+ font-size:65px;
+ margin-bottom:15px;
+}
+
+.logo-box h1{
+ font-size:48px;
+ letter-spacing:3px;
+}
+
+.logo-box h2{
+ font-size:20px;
+ margin-top:15px;
+ color:#fff;
+ letter-spacing:5px;
+}
+
+/* PAGE 2 ABOUT */
+
+.about-content{
+ max-width:1000px;
+ margin:auto;
+}
+
+.about-content p{
+ margin-bottom:18px;
+ font-size:17px;
+}
+
+.about-boxes{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:20px;
+ margin-top:30px;
+}
+
+.about-card{
+ background:#211a14;
+ border:1px solid #806238;
+ padding:25px;
+ border-radius:7px;
+}
+
+.about-card h3{
+ margin-bottom:12px;
+}
+
+/* PAGE 3 PRODUCTS */
+
+.products{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:22px;
+}
+
+.product-card{
+ background:#211a14;
+ border:1px solid #806238;
+ border-radius:8px;
+ overflow:hidden;
+}
+
+.product-card img{
+ width:100%;
+ height:230px;
+ object-fit:cover;
+ display:block;
+ background:#30271e;
+}
+
+.product-card h3{
+ padding:15px 15px 5px;
+}
+
+.product-card p{
+ padding:5px 15px 18px;
+}
+
+/* PAGE 4 CONTACT */
+
+.contact-box{
+ max-width:800px;
+ margin:auto;
+ text-align:center;
+ background:#211a14;
+ border:1px solid #806238;
+ border-radius:10px;
+ padding:35px;
+}
+
+.contact-box p{
+ font-size:18px;
+ margin:15px 0;
+}
+
+.map-box{
+ margin-top:25px;
+ width:100%;
+ height:300px;
+ border:0;
+ border-radius:8px;
+}
+
+/* FOOTER */
+
+footer{
+ background:#080706;
+ border-top:1px solid #c49a55;
+ text-align:center;
+ padding:20px;
+ color:#c9bda9;
+}
+
+@media(max-width:600px){
+ header{
+  justify-content:center;
+  text-align:center;
+ }
+ nav{
+  justify-content:center;
+ }
+ h1{
+  font-size:32px;
+ }
+ .logo-box h1{
+  font-size:30px;
+ }
+ .page{
+  padding:35px 5%;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">IMAAN WOOD WORKS</div>
+
+ <nav>
+  <button class="active" onclick="showPage(1,this)">Logo</button>
+  <button onclick="showPage(2,this)">About Us</button>
+  <button onclick="showPage(3,this)">Products</button>
+  <button onclick="showPage(4,this)">Location & Contact</button>
+ </nav>
+</header>
+
+<!-- PAGE 1: LOGO -->
+
+<section class="page active" id="page1">
+ <div class="logo-box">
+  <div class="logo-symbol">🪵</div>
+  <h1>IMAAN</h1>
+  <h2>WOOD WORKS</h2>
+  <p>Premium Wooden Furniture & Custom Woodwork</p>
+  <p>Quality • Elegance • Craftsmanship</p>
+  <button class="gold-btn" onclick="showPage(2)">Explore Our Business</button>
+ </div>
+</section>
+
+<!-- PAGE 2: ABOUT US -->
+
+<section class="page" id="page2">
+
+ <div class="about-content">
+  <h1>About Imaan Wood Works</h1>
+
+  <p>
+   Welcome to Imaan Wood Works, where creativity,
+   quality and traditional craftsmanship come together.
+   We are dedicated to creating beautiful wooden furniture
+   and elegant woodwork for modern homes and offices.
+  </p>
+
+  <p>
+   Our work focuses on combining attractive designs,
+   practical functionality and quality workmanship.
+   We believe that wooden furniture should not only
+   serve a purpose but also add beauty and character
+   to every space.
+  </p>
+
+  <p>
+   From stylish wooden beds and comfortable chairs
+   to elegant tables, wardrobes and custom wooden doors,
+   we aim to offer a variety of furniture and woodwork
+   solutions for different spaces and requirements.
+  </p>
+
+  <p>
+   We also provide kitchen cabinet designs, decorative
+   wood carving and interior woodwork to help create
+   beautiful and welcoming environments.
+  </p>
+
+  <p>
+   Every project is approached with attention to detail,
+   design and customer requirements. Our aim is to make
+   every piece special through thoughtful design and
+   careful craftsmanship.
+  </p>
+
+  <h2>Why Choose Us?</h2>
+
+  <div class="about-boxes">
+
+   <div class="about-card">
+    <h3>Quality Craftsmanship</h3>
+    <p>Careful workmanship and attention to detail.</p>
+   </div>
+
+   <div class="about-card">
+    <h3>Beautiful Designs</h3>
+    <p>Different furniture styles for different tastes.</p>
+   </div>
+
+   <div class="about-card">
+    <h3>Custom Woodwork</h3>
+    <p>Wooden furniture and designs made to suit your needs.</p>
+   </div>
+
+   <div class="about-card">
+    <h3>Customer Satisfaction</h3>
+    <p>We value your ideas, requirements and feedback.</p>
+   </div>
+
+  </div>
+
+  <p style="margin-top:30px">
+   <strong>Visit us in Rawalpindi, Pakistan.</strong>
+  </p>
+
+  <button class="gold-btn" onclick="showPage(3)">
+   View Our Products
+  </button>
+ </div>
+</section>
+
+<!-- PAGE 3: PRODUCTS -->
+
+<section class="page" id="page3">
+
+ <h1>Our Products</h1>
+ <p style="margin:12px 0 30px">
+  Explore our wooden furniture and craftsmanship collection.
+ </p>
+
+ <div class="products">
+
+  <div class="product-card">
+   <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=85" alt="Wooden Beds">
+   <h3>Wooden Beds</h3>
+   <p>Elegant beds in beautiful wooden designs.</p>
+  </div>
+
+  <div class="product-card">
+   <img src="https://images.unsplash.com/photo-1598300056393-4aac492f4344?auto=format&fit=crop&w=900&q=85" alt="Wooden Chairs">
+   <h3>Wooden Chairs</h3>
+   <p>Comfortable chairs with stylish designs.</p>
+  </div>
+
+  <div class="product-card">
+   <img src="https://images.unsplash.com/photo-1499933374294-4584851497cc?auto=format&fit=crop&w=900&q=85" alt="Wooden Tables">
+   <h3>Wooden Tables</h3>
+   <p>Beautiful tables for homes and offices.</p>
+  </div>
+
+  <div class="product-card">
+   <img src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=900&q=85" alt="Wooden Wardrobes">
+   <h3>Wardrobes</h3>
+   <p>Elegant wooden wardrobes and storage designs.</p>
+  </div>
+
+  <div class="product-card">
+   <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=85" alt="Wooden Doors">
+   <h3>Wooden Doors</h3>
+   <p>Decorative wooden door designs for your home.</p>
+  </div>
+
+  <div class="product-card">
+   <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=900&q=85" alt="Kitchen Cabinets">
+   <h3>Kitchen Cabinets</h3>
+   <p>Modern kitchen cabinets and wooden storage.</p>
+  </div>
+
+  <div class="product-card">
+   <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85" alt="Wood Carving">
+   <h3>Wood Carving</h3>
+   <p>Decorative wood carving and artistic details.</p>
+  </div>
+
+  <div class="product-card">
+   <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85" alt="Interior Woodwork">
+   <h3>Interior Woodwork</h3>
+   <p>Elegant wooden interior designs and finishing.</p>
+  </div>
+
+ </div>
+
+ <button class="gold-btn" onclick="showPage(4)">
+  Contact Us
+ </button>
+</section>
+
+<!-- PAGE 4: LOCATION AND CONTACT -->
+
+<section class="page" id="page4">
+
+ <div class="contact-box">
+
+  <h1>Location & Contact</h1>
+
+  <p>We welcome you to visit Imaan Wood Works.</p>
+
+  <p><strong>Business Name:</strong><br>
+  Imaan Wood Works</p>
+
+  <p><strong>Shop Location:</strong><br>
+  Rawalpindi, Pakistan</p>
+
+  <p><strong>WhatsApp Number:</strong><br>
+  03032988655</p>
+
+  <a class="gold-btn"
+   href="https://wa.me/923032988655"
+   target="_blank">
+   Contact Us on WhatsApp
+  </a>
+
+  <h2 style="margin-top:35px">Find Our Shop</h2>
+
+  <iframe
+   class="map-box"
+   src="https://www.google.com/maps?q=Rawalpindi%20Pakistan&output=embed"
+   loading="lazy"
+   title="Rawalpindi Map">
+  </iframe>
+
+  <p style="margin-top:15px">
+   Imaan Wood Works – Rawalpindi, Pakistan
+  </p>
+
+ </div>
+</section>
+
+<footer>
+ © 2026 Imaan Wood Works | Rawalpindi, Pakistan
+</footer>
+
+<script>
+function showPage(number,button){
+
+ document.querySelectorAll(".page").forEach(function(page){
+  page.classList.remove("active");
+ });
+
+ document.getElementById("page"+number).classList.add("active");
+
+ document.querySelectorAll("nav button").forEach(function(btn){
+  btn.classList.remove("active");
+ });
+
+ if(button){
+  button.classList.add("active");
+ }else{
+  document.querySelectorAll("nav button")[number-1].classList.add("active");
+ }
+
+ window.scrollTo(0,0);
+}
+</script>
+
+</body>
+</html>
